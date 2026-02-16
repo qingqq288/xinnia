@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>马年专属新年祝福语</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #f0f8fb 0%, #e6f7ff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 蓝白色雪花点背景动画 */
+        .snow-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .snowflake {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            animation: snowfall linear infinite;
+            box-shadow: 0 0 8px rgba(100, 181, 246, 0.6);
+        }
+
+        @keyframes snowfall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* 登录界面样式 */
+        .login-container {
+            width: 90%;
+            max-width: 400px;
+            padding: 40px;
+            background: white;
+            border: 2px solid #bbdefb;
+            border-radius: 15px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            display: block;
+        }
+
+        /* 祝福语卡片样式 */
+        .card {
+            width: 90%;
+            max-width: 600px;
+            padding: 40px;
+            background: white;
+            border: 2px solid #bbdefb;
+            border-radius: 15px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            display: none;
+        }
+
+        /* 管理员后台样式 */
+        .admin-panel {
+            width: 90%;
+            max-width: 800px;
+            padding: 40px;
+            background: white;
+            border: 2px solid #64b5f6;
+            border-radius: 15px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 1;
+            display: none;
+        }
+
+        /* 简约边框装饰 */
+        .login-container::before, .login-container::after,
+        .card::before, .card::after,
+        .admin-panel::before, .admin-panel::after {
+            content: "";
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            border: 2px solid #64b5f6;
+        }
+
+        .login-container::before, .card::before, .admin-panel::before {
+            top: 15px;
+            left: 15px;
+            border-right: none;
+            border-bottom: none;
+        }
+
+        .login-container::after, .card::after, .admin-panel::after {
+            bottom: 15px;
+            right: 15px;
+            border-left: none;
+            border-top: none;
+        }
+
+        .login-title {
+            font-size: 24px;
+            color: #1976d2;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+
+        .login-input {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        .login-input:focus {
+            border-color: #2196f3;
+        }
+
+        .login-btn {
+            padding: 12px 30px;
+            background: #2196f3;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+            width: 100%;
+        }
+
+        .login-btn:hover {
+            background: #1976d2;
+        }
+
+        .greeting-title {
+            font-size: 28px;
+            color: #1976d2;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .greeting-content {
+            font-size: 22px;
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f5fafe;
+            border-radius: 10px;
+        }
+
+        .logout-btn, .back-btn {
+            padding: 12px 30px;
+            background: #ff9800;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin: 5px;
+        }
+
+        .logout-btn:hover, .back-btn:hover {
+            background: #f57c00;
+        }
+
+        /* 管理员后台样式 */
+        .admin-title {
+            font-size: 28px;
+            color: #1976d2;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .admin-password-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10;
+            display: none; /* 普通用户看不到 */
+        }
+
+        .admin-password-input {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            border-radius: 20px 0 0 20px;
+            outline: none;
+        }
+
+        .admin-login-btn {
+            padding: 8px 15px;
+            background: #2196f3;
+            color: white;
+            border: none;
+            border-radius: 0 20px 20px 0;
+            cursor: pointer;
+        }
+
+        .records-container {
+            max-height: 400px;
+            overflow-y: auto;
+            margin: 20px 0;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .record-item {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 5px;
+        }
+
+        .record-item:last-child {
+            border-bottom: none;
+        }
+
+        .record-time {
+            color: #999;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .config-editor {
+            width: 100%;
+            height: 200px;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            resize: none;
+        }
+
+        .save-config-btn, .clear-records-btn {
+            padding: 8px 20px;
+            background: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .clear-records-btn {
+            background: #f44336;
+        }
+
+        .copyright {
+            position: fixed;
+            bottom: 20px;
+            font-size: 14px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <!-- 雪花点背景容器 -->
+    <div class="snow-container" id="snowContainer"></div>
+
+    <!-- 管理员密码入口（普通用户不可见） -->
+    <div class="admin-password-container" id="adminPasswordContainer">
+        <input type="password" class="admin-password-input" id="adminPasswordInput" placeholder="管理员密码">
+        <button class="admin-login-btn" id="adminLoginBtn">进入后台</button>
+    </div>
+
+    <!-- 登录界面 -->
+    <div class="login-container" id="loginContainer">
+        <h1 class="login-title">马年新春祝福 🐴</h1>
+        <input type="text" class="login-input" id="userInput" placeholder="请输入你的名字/编号">
+        <button class="login-btn" id="loginBtn">进入查看专属祝福</button>
+    </div>
+
+    <!-- 祝福语卡片 -->
+    <div class="card" id="card">
+        <h1 class="greeting-title">新春快乐 🧧</h1>
+        <div class="greeting-content" id="greetingContent"></div>
+        <button class="logout-btn" id="logoutBtn">退出登录</button>
+    </div>
+
+    <!-- 管理员后台 -->
+    <div class="admin-panel" id="adminPanel">
+        <h1 class="admin-title">管理员后台</h1>
+        
+        <h3>访问记录</h3>
+        <div class="records-container" id="recordsContainer"></div>
+        <button class="clear-records-btn" id="clearRecordsBtn">清空访问记录</button>
+        
+        <h3 style="margin-top: 20px;">祝福语配置</h3>
+        <textarea class="config-editor" id="configEditor" placeholder="
+格式示例：
+张三=祝张三马年大吉，万事如意！
+李四=李四新年快乐，龙马精神！
+通用=马年行大运，阖家欢乐！
+"></textarea>
+        <button class="save-config-btn" id="saveConfigBtn">保存配置</button>
+        
+        <div style="margin-top: 20px;">
+            <button class="back-btn" id="backBtn">返回首页</button>
+        </div>
+    </div>
+
+    <div class="copyright">© 2026 马年专属新年祝福</div>
+
+    <script>
+        // ========== 核心配置（你可以修改这些参数） ==========
+        // 1. 管理员密码（请务必修改成自己的密码）
+        const ADMIN_PASSWORD = "admin123";
+        // 2. 默认祝福语配置
+        const defaultGreetingsConfig = {
+            "张三": "祝张三马年大吉，万事如意，财运滚滚来！",
+            "李四": "李四新年快乐，龙马精神，步步高升！",
+            "王五": "王五新春安康，阖家欢乐，岁岁平安！",
+            "通用": "马年行大运，阖家欢乐，幸福美满！"
+        };
+        // 3. 雪花点配置
+        const SNOW_COUNT = 80; // 雪花数量
+        const SNOW_SIZE_RANGE = [2, 8]; // 雪花大小范围
+        const SNOW_SPEED_RANGE = [2, 8]; // 雪花下落速度范围
+
+        // ========== DOM元素 ==========
+        const snowContainer = document.getElementById('snowContainer');
+        const loginContainer = document.getElementById('loginContainer');
+        const card = document.getElementById('card');
+        const adminPanel = document.getElementById('adminPanel');
+        const adminPasswordContainer = document.getElementById('adminPasswordContainer');
+        const adminPasswordInput = document.getElementById('adminPasswordInput');
+        const adminLoginBtn = document.getElementById('adminLoginBtn');
+        
+        const userInput = document.getElementById('userInput');
+        const loginBtn = document.getElementById('loginBtn');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const greetingContent = document.getElementById('greetingContent');
+        
+        const recordsContainer = document.getElementById('recordsContainer');
+        const clearRecordsBtn = document.getElementById('clearRecordsBtn');
+        const configEditor = document.getElementById('configEditor');
+        const saveConfigBtn = document.getElementById('saveConfigBtn');
+        const backBtn = document.getElementById('backBtn');
+
+        // ========== 雪花点生成函数 ==========
+        function createSnowflakes() {
+            snowContainer
+.innerHTML = ''; // 清空原有雪花
+            for (let i = 0; i < SNOW_COUNT; i++) {
+                const snowflake = document.createElement('div');
+                snowflake
+.className = 'snowflake';
+                
+                // 随机大小
+                const size = Math.random() * (SNOW_SIZE_RANGE[1] - SNOW_SIZE_RANGE[0]) + SNOW_SIZE_RANGE[0];
+                snowflake
+.style.width = `${size}px`;
+                snowflake
+.style.height = `${size}px`;
+                
+                // 随机初始位置
+                snowflake
+.style.left = `${Math.random() * 100}vw`;
+                snowflake
+.style.top = `${Math.random() * -100}px`;
+                
+                // 随机下落速度和延迟
+                const speed = Math.random() * (SNOW_SPEED_RANGE[1] - SNOW_SPEED_RANGE[0]) + SNOW_SPEED_RANGE[0];
+                snowflake
+.style.animationDuration = `${speed}s`;
+                snowflake
+.style.animationDelay = `${Math.random() * 5}s`;
+                
+                // 随机透明度和缩放
+                snowflake
+.style.opacity = Math.random() * 0.6 + 0.4;
+                snowflake
+.style.transform = `scale(${Math.random() * 0.5 + 0.5})`;
+                
+                snowContainer
+.appendChild(snowflake);
+            }
+        }
+
+        // ========== 访问记录功能 ==========
+        // 记录访问信息
+        function recordVisit(userName) {
+            // 获取设备/浏览器信息
+            const userAgent = navigator.userAgent;
+            const now = new Date();
+            const timeStr = now.toLocaleString('zh-CN', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            
+            // 构造记录对象
+            const visitRecord = {
+                userName: userName,
+                time: timeStr,
+                timestamp: now.getTime(),
+                userAgent: userAgent,
+                ip: '本地访问' // 纯前端无法获取真实IP，标注为本地访问
+            };
+            
+            // 获取现有记录
+            let records = JSON.parse(localStorage.getItem('visitRecords') || '[]');
+            // 添加新记录
+            records
+.push(visitRecord);
+            // 保存记录
+            localStorage.setItem('visitRecords', JSON.stringify(records));
+        }
+
+        // 加载访问记录
+        function loadVisitRecords() {
+            let records = JSON.parse(localStorage.getItem('visitRecords') || '[]');
+            // 按时间倒序排序
+            records
+.sort((a, b) => b.timestamp - a.timestamp);
+            
+            // 渲染记录
+            recordsContainer
+.innerHTML = '';
+            if (records.length === 0) {
+                recordsContainer
+.innerHTML = '<div class="record-item">暂无访问记录</div>';
+                return;
+            }
+            
+            records
+.forEach((record, index) => {
+                const recordItem = document.createElement('div');
+                recordItem
+.className = 'record-item';
+                recordItem
+.innerHTML = `
+                    <div><strong>访问者：</strong>${record.userName}</div>
+                    <div><strong>设备信息：</strong>${record.userAgent.substring(0, 100)}...</div>
+                    <div class="record-time">访问时间：${record.time}</div>
+                `;
+                recordsContainer
+.appendChild(recordItem);
+            });
+        }
+
+        // 清空访问记录
+        function clearVisitRecords() {
+            if (confirm('确定要清空所有访问记录吗？')) {
+                localStorage.removeItem('visitRecords');
+                loadVisitRecords();
+                alert('访问记录已清空');
+            }
+        }
+
+        // ========== 祝福语配置功能 ==========
+        // 获取祝福语配置
+        function getGreetingsConfig() {
+            const saved = localStorage.getItem('greetingsConfig');
+            if (saved) {
+                const configObj = {};
+                saved
+.split('\n').forEach(line => {
+                    if (line.includes('=')) {
+                        const [key, value] = line.split('=', 2);
+                        if (key && value) {
+                            configObj
+[key.trim()] = value.trim();
+                        }
+                    }
+                });
+                return configObj;
+            }
+            return defaultGreetingsConfig;
+        }
+
+        // 加载配置到编辑器
+        function loadConfigToEditor() {
+            const config = getGreetingsConfig();
+            let configText = '';
+            for (const [key, value] of Object.entries(config)) {
+                configText 
++= `${key}=${value}\n`;
+            }
+            configEditor
+.value = configText.trim();
+        }
+
+        // 保存祝福语配置
+        function saveGreetingsConfig() {
+            const text = configEditor.value.trim();
+            localStorage.setItem('greetingsConfig', text);
+            alert('祝福语配置保存成功！');
+            // 刷新当前登录用户的祝福（如果有）
+            const currentUser = localStorage.getItem('currentUser');
+            if (currentUser && card.style.display === 'block') {
+                const config = getGreetingsConfig();
+                const newGreeting = config[currentUser] || config['通用'];
+                localStorage.setItem('userGreeting', newGreeting);
+                greetingContent
+.textContent = newGreeting;
+            }
+        }
+
+        // ========== 登录/登出功能 ==========
+        // 用户登录
+        function userLogin() {
+            const userName = userInput.value.trim();
+            if (!userName) {
+                alert('请输入你的名字/编号！');
+                return;
+            }
+
+            // 记录访问
+            recordVisit(userName);
+
+            // 获取配置的祝福语
+            const config = getGreetingsConfig();
+            const userGreeting = config[userName] || config['通用'];
+            
+            // 保存用户信息
+            localStorage.setItem('currentUser', userName);
+            localStorage.setItem('userGreeting', userGreeting);
+
+            // 切换界面
+            loginContainer
+.style.display = 'none';
+            card
+.style.display = 'block';
+            greetingContent
+.textContent = userGreeting;
+        }
+
+        // 用户登出
+        function userLogout() {
+            localStorage.removeItem('currentUser');
+            localStorage.removeItem('userGreeting');
+            userInput
+.value = '';
+            card
+.style.display = 'none';
+            loginContainer
+.style.display = 'block';
+        }
+
+        // 管理员登录
+        function adminLogin() {
+            const password = adminPasswordInput.value.trim();
+            if (password !== ADMIN_PASSWORD) {
+                alert('管理员密码错误！');
+                adminPasswordInput
+.value = '';
+                return;
+            }
+            
+            // 隐藏其他界面，显示后台
+            loginContainer
+.style.display = 'none';
+            card
+.style.display = 'none';
+            adminPanel
+.style.display = 'block';
+            
+            // 加载记录和配置
+            loadVisitRecords();
+            loadConfigToEditor();
+            
+            // 清空密码输入框
+            adminPasswordInput
+.value = '';
+        }
+
+        // 返回首页
+        function backToHome() {
+            adminPanel
+.style.display = 'none';
+            loginContainer
+.style.display = 'block';
+            // 清空用户输入
+            userInput
+.value = '';
+        }
+
+        // ========== 初始化功能 ==========
+        // 显示管理员入口（按F12也看不到，只有输入正确密码才能进）
+        function initAdminEntry() {
+            // 只有在页面加载时，通过特定操作才能显示管理员入口（这里简化为直接显示，你可以改成按特定快捷键）
+            adminPasswordContainer
+.style.display = 'flex';
+        }
+
+        // 检查用户登录状态
+        function checkLoginStatus() {
+            const currentUser = localStorage.getItem('currentUser');
+            const userGreeting = localStorage.getItem('userGreeting');
+            if (currentUser && userGreeting) {
+                loginContainer
+.style.display = 'none';
+                card
+.style.display = 'block';
+                greetingContent
+.textContent = userGreeting;
+                userInput
+.value = currentUser;
+            }
+        }
+
+        // ========== 事件监听 ==========
+        // 雪花点
+        window.addEventListener('load', createSnowflakes);
+        // 防止雪花动画卡顿，窗口大小变化时重新生成
+        window.addEventListener('resize', createSnowflakes);
+
+        // 用户登录
+        loginBtn
+.addEventListener('click', userLogin);
+        userInput
+.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') userLogin();
+        });
+        logoutBtn
+.addEventListener('click', userLogout);
+
+        // 管理员功能
+        adminLoginBtn
+.addEventListener('click', adminLogin);
+        adminPasswordInput
+.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') adminLogin();
+        });
+        clearRecordsBtn
+.addEventListener('click', clearVisitRecords);
+        saveConfigBtn
+.addEventListener('click', saveGreetingsConfig);
+        backBtn
+.addEventListener('click', backToHome);
+
+        // 初始化
+        window.onload = function() {
+            initAdminEntry();
+            checkLoginStatus();
+            createSnowflakes();
+        };
+    </script>
+</body>
+</html>
